@@ -14,9 +14,9 @@ if ($extension === "php") {
 
 Đoạn này chặn người dùng upload file php:
 
-* explode(".", $filename): Cắt tên file thành một mảng dựa trên dấu chấm .
+* `explode(".", $filename)`: Cắt tên file thành một mảng dựa trên dấu chấm .
 
-* end(...): Lấy phần tử cuối cùng của mảng đó
+* `end(...)`: Lấy phần tử cuối cùng của mảng đó
 
 Nhưng phép so sánh này không chuyển về chuỗi chữ thường nên các đuôi PHP, pHp, phP đều vượt qua kiểm tra vì regex không khớp, Apache sẽ không giao cho PHP xử lý mà trả về nguyên nội dung file như file tĩnh.
 <img width="1555" height="572" alt="image" src="https://github.com/user-attachments/assets/2f9a18d7-0e6f-47b8-ba53-78d248c559d5" />
@@ -28,13 +28,13 @@ Với việc thêm dấu cách ở cuối đuôi file thì vẫn tạo được 
 Kết quả server trả về 404 Not Found, nghĩa là trình duyệt đã kết nối thành công tới web server nhưng không tìm thấy, điều này là do quá trình xử lý của Apache chứ không phải do quy tắc Regex ngăn chặn.
 
 ## Cách 1: Upload file cấu hình (.htaccess)
-
+Cách này được dùng ở LEVEL 4
 ## Cách 2: xem cấu hình `docker-php.conf`
 
 File này có ý nghĩa quan trọng: nó là cấu hình mặc định của image PHP chính thức, dùng để kiểm soát file nào được thực thi như PHO và file nào bị chặn
 
-* FilesMatch ".+\.ph(ar|p|tml)$" : Khớp các file có đuôi .phar, .php, .phtml (chỉ chữ thường, phân biệt hoa thường)
-* SetHandler application/x-httpd-php: Giao các file khớp cho module PHP xử lý, tức là thực thi mã PHP
+* `FilesMatch ".+\.ph(ar|p|tml)$"` : Khớp các file có đuôi .phar, .php, .phtml (chỉ chữ thường, phân biệt hoa thường)
+* `SetHandler application/x-httpd-php`: Giao các file khớp cho module PHP xử lý, tức là thực thi mã PHP
 
 Từ đây bước xử lý với bài này sẽ là đổi đuôi file theo các định dạng cho phép.
 
